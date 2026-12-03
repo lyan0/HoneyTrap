@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Page</title>
+<style>
+  body { font-family: Arial; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    height: 100vh;
+    background: #662b5e; 
+    margin: 0; 
+  }
+  .box { 
+    background: #fff; 
+    padding: 50px; 
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1); 
+    width: 370px;
+  }
+  h2 { 
+    font-weight: 700;
+    color: #52244c;
+    font-size: 40px;
+    text-align: center; 
+    margin-bottom:30px;
+  }
+  input {
+    font-size: 17px;
+    width: 100%; 
+    padding: 20px; 
+    margin: 0px 0; 
+    border: 1px solid #ccc;
+    border-radius: 5px; 
+    box-sizing: border-box; 
+    margin-bottom: 15px;
+  }
+  .space{
+    padding: 5px
+  }
+  button { 
+    font-weight: 700;
+    width: 100%; 
+    padding: 15px; 
+    background: #52244c; 
+    color: #fff;
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 23px; 
+  }
+  button:hover{
+    background: #662b5e;
+  }
+  .msg { 
+    color: red; 
+    text-align: center; 
+    margin-top: 10px; 
+    }
+</style>
+</head>
+<body>
+  
+  <form class="box" id="f">
+    <h2>Admin Login</h2>
+    <input type="text" id="u" placeholder="Enter your username" required>
+    <input type="password" id="p" placeholder="Enter your password" required>
+    <div class="space"></div>
+    <button type="submit">Login</button>
+    <div class="msg" id="m"></div>
+  </form>
+<script>
+document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await fetch('/api/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+            username: document.getElementById('u').value,
+            password: document.getElementById('p').value
+        })
+    });
+    document.getElementById('m').textContent = 'Username or Password is not correct';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Monitor</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #662b5e; 
+    color: #c9d1d9; 
+    margin: 0; 
+    padding: 20px; 
+  }
+  .mt { 
+    padding: 20px; 
+  }
+  p { 
+    font-weight: 900;
+    font-size: 80px;
+    color: #fff;
+    justify-content: center;
+    padding-top: 0px;
+    text-align: center;
+    padding-bottom: 20px;
+    user-select: none;
+  }
+  table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 20px; 
+  }
+  th, td { 
+    padding: 10px; 
+    border-bottom: 1px solid #7c5480; 
+    text-align: left; 
+  }
+  th { 
+    background: #52244c;
+    color: #ff58d5; 
+  }
+  .badge { 
+    margin: 6px;
+    background: #df3633a6; 
+    padding: 2px 8px; 
+    border-radius: 4px; 
+    color: #fff; 
+  }
+</style>
+</head>
+<body>
+  <div class="mt"></div>
+  <p>Monitor Page</p>
+  <b style="font-size: large;">Tries:  <span class="badge" id="c">0</span></b>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Password</th>
+        <th>IP</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="t"></tbody>
+  </table>
+<script>
+  
+  var t = document.getElementById('t');
+  var n = 0;
+  function add(a) {
+    n++;
+    var tr = document.createElement('tr');
+
+    var td1 = document.createElement('td');
+    td1.textContent = n;
+
+    var td2 = document.createElement('td');
+    td2.textContent = a.username;
+
+    var td3 = document.createElement('td');
+    td3.textContent = a.password;
+
+    var td4 = document.createElement('td');
+    td4.textContent = a.ip;
+
+    var td5 = document.createElement('td');
+    td5.textContent = a.time;
+
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tr.appendChild(td3);
+    tr.appendChild(td4);
+    tr.appendChild(td5);
+
+    t.prepend(tr);
+    document.getElementById('c').textContent = n;
+  }
+
+  new EventSource('/events').onmessage = function(e) {
+    add(JSON.parse(e.data));
+  };
+</script>
+</body>
+</html>
