@@ -66,7 +66,7 @@ git clone https://github.com/lyan0/HoneyTrap.git
 cd HoneyTrap
 node server.js
 ```
-#### 3. Open this pages:
+#### 3. Open these pages:
 
 - Login: "http://localhost:3000/login.html"
 - Monitor: "http://localhost:3000/monitor.html"
